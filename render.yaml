@@ -13,6 +13,8 @@ services:
         sync: false
       - key: SYNC_DATABASE_URL
         sync: false
+      - key: DATABASE_SSL_CA_FILE
+        sync: false
       - key: FRONTEND_ORIGIN
         sync: false
       - key: MQTT_HOST

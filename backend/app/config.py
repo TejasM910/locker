@@ -12,6 +12,7 @@ class Settings(BaseSettings):
 
     database_url: str = "mysql+asyncmy://locker:locker@db:3306/locker?charset=utf8mb4"
     sync_database_url: str = "mysql+pymysql://locker:locker@db:3306/locker?charset=utf8mb4"
+    database_ssl_ca_file: str = ""
     razorpay_key_id: str = ""
     razorpay_key_secret: str = ""
     razorpay_webhook_secret: str = "dev-webhook-secret"

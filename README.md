@@ -72,6 +72,8 @@ For the supported local Windows workflow:
 Docker Compose is retained as an optional development alternative; the primary documented workflow does not require Docker.
 If you use Docker Compose, also set `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `DOCKER_DATABASE_URL`, and `DOCKER_SYNC_DATABASE_URL` in the ignored root `.env` before running Compose. Use URL-encoded credentials in the two Docker connection URLs; the Compose configuration intentionally has no default database passwords.
 
+For an Aiven MySQL deployment, use `mysql+asyncmy://` for `DATABASE_URL` and `mysql+pymysql://` for `SYNC_DATABASE_URL`, with the same host, port, database, and URL-encoded password. Keep `?charset=utf8mb4`; TLS is configured by the backend, not with an `ssl-mode` URL parameter. Upload Aiven's CA certificate to Render as a Secret File and set `DATABASE_SSL_CA_FILE` to its mounted path (for example, `/etc/secrets/aiven-ca.pem`).
+
 ## Local setup (Windows, no Docker)
 
 ### 1. Configure environment files
