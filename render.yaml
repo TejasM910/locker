@@ -18,7 +18,7 @@ services:
       - key: MQTT_HOST
         sync: false
       - key: MQTT_PORT
-        value: "8883"
+        value: "1883"
       - key: MQTT_USERNAME
         sync: false
       - key: MQTT_PASSWORD

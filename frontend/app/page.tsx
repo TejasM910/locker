@@ -3,7 +3,11 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import NearbyLockerMap from "./NearbyLockerMap";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL ??
+  (process.env.NODE_ENV === "production"
+    ? "https://locker-api-opqv.onrender.com"
+    : "http://localhost:8000");
 const RAZORPAY_KEY = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? "";
 
 type UserSession = { token: string; userId: number; phone: string };
@@ -46,14 +50,22 @@ declare global {
 }
 
 async function api<T>(path: string, token?: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...init?.headers
-    }
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...init?.headers
+      }
+    });
+  } catch {
+    throw new ApiError(
+      `Could not reach the locker API at ${API_BASE}. Check that the API is running and NEXT_PUBLIC_API_BASE_URL is configured correctly.`,
+      0
+    );
+  }
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     const detail = typeof body?.detail === "string" ? body.detail : `Request failed (${response.status})`;
