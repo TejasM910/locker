@@ -10,7 +10,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    database_url: str = "mysql+asyncmy://locker:locker@db:3306/locker?charset=utf8mb4"
+    database_url: str = "mysql+aiomysql://locker:locker@db:3306/locker?charset=utf8mb4"
     sync_database_url: str = "mysql+pymysql://locker:locker@db:3306/locker?charset=utf8mb4"
     database_ssl_ca_file: str = ""
     razorpay_key_id: str = ""

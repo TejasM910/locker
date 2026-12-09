@@ -10,7 +10,9 @@ def normalize_mysql_url(raw_url: str, driver: str) -> URL:
     url = make_url(raw_url)
     if url.get_backend_name() != "mysql":
         raise ValueError("Database URL must use the MySQL backend")
-    if url.drivername == "mysql":
+    if url.drivername == "mysql" or (
+        driver == "mysql+aiomysql" and url.drivername == "mysql+asyncmy"
+    ):
         url = url.set(drivername=driver)
     elif url.drivername != driver:
         raise ValueError(f"Database URL must use the {driver} driver")
@@ -36,7 +38,7 @@ if ssl_context is not None:
     engine_options["connect_args"] = {"ssl": ssl_context}
 
 engine = create_async_engine(
-    normalize_mysql_url(settings.database_url, "mysql+asyncmy"),
+    normalize_mysql_url(settings.database_url, "mysql+aiomysql"),
     **engine_options,
 )
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
